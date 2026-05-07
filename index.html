@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Newsletter mensual · Enric Corbera Institute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── CSS VARIABLES ─────────────────────────────────────── */
+    :root {
+      --color-bg:        #F5F4F0;
+      --color-bg-card:   #FFFFFF;
+      --color-bg-alt:    #F0EFE9;
+      --color-text:      #2A2A2A;
+      --color-text-muted:#6B6B6B;
+      --color-green:     #3DBD7D;
+      --color-green-dark:#1E9E5E;
+      --color-lime:      #A8D520;
+      --color-yellow:    #E8B800;
+      --grad-brand:      linear-gradient(135deg, #E8B800 0%, #A8D520 50%, #3DBD7D 100%);
+      --grad-brand-h:    linear-gradient(90deg,  #E8B800 0%, #A8D520 50%, #3DBD7D 100%);
+      --grad-cta:        linear-gradient(135deg, #3DBD7D 0%, #1E9E5E 100%);
+      --font-serif:      'Playfair Display', Georgia, serif;
+      --font-sans:       'Inter', system-ui, sans-serif;
+      --radius-card:     20px;
+      --radius-pill:     100px;
+      --shadow-card:     0 4px 24px rgba(0,0,0,0.07);
+      --shadow-hover:    0 12px 40px rgba(0,0,0,0.13);
+      --transition:      0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --max-content:     680px;
+      --max-wide:        1100px;
+    }
+
+    /* ─── RESET & BASE ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.75;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── REDUCED MOTION ────────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+
+    /* ─── SCROLL REVEAL ─────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s var(--transition), transform 0.7s var(--transition);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── LAYOUT HELPERS ────────────────────────────────────── */
+    .container {
+      width: 100%;
+      max-width: var(--max-wide);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 5vw, 3rem);
+    }
+
+    .content-narrow {
+      max-width: var(--max-content);
+      margin-inline: auto;
+    }
+
+    section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+
+    /* ─── SECTION LABEL ─────────────────────────────────────── */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-green-dark);
+      margin-bottom: 1.5rem;
+    }
+    .section-label svg { flex-shrink: 0; }
+
+    /* ─── ORGANIC SHAPES (decorative) ──────────────────────── */
+    .shape-blob {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── HEADER ────────────────────────────────────────────── */
+    .site-header {
+      position: relative;
+      background: var(--color-bg);
+      padding-block: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 2.5rem);
+      overflow: hidden;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .site-header .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Organic ribbon shape in header */
+    .header-shape {
+      position: absolute;
+      top: -60px;
+      right: -80px;
+      width: clamp(260px, 40vw, 480px);
+      height: clamp(260px, 40vw, 480px);
+      background: var(--grad-brand);
+      border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+      opacity: 0.10;
+      pointer-events: none;
+      animation: morphBlob 12s ease-in-out infinite;
+    }
+    .header-shape-2 {
+      position: absolute;
+      bottom: -40px;
+      left: -60px;
+      width: clamp(160px, 25vw, 300px);
+      height: clamp(160px, 25vw, 300px);
+      background: var(--grad-brand);
+      border-radius: 40% 60% 30% 70% / 60% 40% 70% 30%;
+      opacity: 0.07;
+      pointer-events: none;
+      animation: morphBlob 16s ease-in-out infinite reverse;
+    }
+
+    @keyframes morphBlob {
+      0%, 100% { border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%; }
+      33%       { border-radius: 40% 60% 30% 70% / 60% 40% 70% 30%; }
+      66%       { border-radius: 70% 30% 50% 50% / 30% 70% 50% 50%; }
+    }
+
+    .newsletter-tag {
+      font-family: var(--font-sans);
+      font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      background: rgba(0,0,0,0.05);
+      padding: 0.35rem 1rem;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Logo SVG inline */
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+    .logo-text {
+      font-family: var(--font-sans);
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--color-text);
+      line-height: 1.2;
+    }
+    .logo-text strong { font-weight: 700; }
+    .logo-text span   { font-weight: 300; }
+
+    /* ─── HERO / OPENING ────────────────────────────────────── */
+    .section-hero {
+      background: var(--color-bg);
+      padding-block: clamp(3rem, 7vw, 5rem) clamp(2rem, 5vw, 3.5rem);
+      text-align: center;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--color-text);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-greeting {
+      font-family: var(--font-sans);
+      font-size: clamp(1.1rem, 2vw, 1.25rem);
+      color: var(--color-text-muted);
+      font-weight: 300;
+      margin-top: 1rem;
+    }
+
+    /* ─── EDITORIAL ─────────────────────────────────────────── */
+    .section-editorial {
+      background: var(--color-bg);
+      padding-top: clamp(2rem, 4vw, 3rem);
+    }
+
+    .editorial-body {
+      font-family: var(--font-sans);
+      font-size: clamp(1rem, 1.8vw, 1.1rem);
+      line-height: 1.85;
+      color: var(--color-text);
+    }
+
+    .editorial-body p + p { margin-top: 1.4rem; }
+
+    .editorial-question {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--color-text);
+      text-align: center;
+      margin-block: 2.5rem;
+      line-height: 1.4;
+    }
+
+    .pull-quote {
+      position: relative;
+      margin-block: 2.5rem;
+      padding: 1.5rem 1.5rem 1.5rem 2rem;
+      background: var(--color-bg-card);
+      border-radius: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pull-quote::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      border-radius: 4px 0 0 4px;
+      background: var(--grad-brand-h);
+    }
+
+    .pull-quote p {
+      font-family: var(--font-serif);
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      font-style: italic;
+      line-height: 1.75;
+      color: var(--color-text);
+    }
+
+    /* ─── VIDEOS ────────────────────────────────────────────── */
+    .section-videos {
+      background: var(--color-bg-alt);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-videos .bg-shape {
+      position: absolute;
+      top: -80px;
+      left: -80px;
+      width: 400px;
+      height: 400px;
+      background: var(--grad-brand);
+      border-radius: 50%;
+      opacity: 0.05;
+      pointer-events: none;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(1rem, 3vw, 1.75rem);
+      margin-top: 2.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .videos-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Video card with facade technique */
+    .video-card {
+      background: var(--color-bg-card);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+
+    .video-card:hover,
+    .video-card:focus-within {
+      transform: scale(1.02) translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .video-facade {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #1a1a1a;
+      overflow: hidden;
+    }
+
+    .video-facade img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition);
+    }
+
+    .video-card:hover .video-facade img {
+      transform: scale(1.04);
+    }
+
+    .video-play-btn {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.25);
+      transition: background var(--transition);
+    }
+
+    .video-card:hover .video-play-btn {
+      background: rgba(0,0,0,0.15);
+    }
+
+    .play-circle {
+      width: 56px;
+      height: 56px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition), background var(--transition);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .video-card:hover .play-circle {
+      transform: scale(1.1);
+      background: #fff;
+    }
+
+    .play-circle svg {
+      width: 22px;
+      height: 22px;
+      margin-left: 3px;
+      fill: var(--color-green-dark);
+    }
+
+    .video-iframe-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: none;
+    }
+
+    .video-iframe-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-info {
+      padding: 1.25rem 1.4rem 1.5rem;
+    }
+
+    .video-title {
+      font-family: var(--font-serif);
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--color-text);
+      margin-bottom: 0.5rem;
+    }
+
+    .video-desc {
+      font-family: var(--font-sans);
+      font-size: clamp(0.82rem, 1.5vw, 0.9rem);
+      color: var(--color-text-muted);
+      line-height: 1.65;
+    }
+
+    /* ─── CURSO DESTACADO ───────────────────────────────────── */
+    .section-curso {
+      background: var(--color-bg);
+    }
+
+    .curso-card {
+      background: var(--color-bg-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 360px;
+    }
+
+    @media (max-width: 768px) {
+      .curso-card { grid-template-columns: 1fr; }
+    }
+
+    .curso-content {
+      padding: clamp(2rem, 5vw, 3rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.2rem;
+      order: 1;
+    }
+
+    .curso-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      font-family: var(--font-sans);
+      font-size: clamp(0.65rem, 1.3vw, 0.72rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .pill-dark {
+      background: var(--color-text);
+      color: #fff;
+    }
+
+    .pill-grad {
+      background: var(--grad-brand);
+      color: #fff;
+    }
+
+    .curso-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--color-text);
+    }
+
+    .curso-subtitle {
+      font-family: var(--font-sans);
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+      color: var(--color-text-muted);
+      font-weight: 400;
+    }
+
+    .curso-text {
+      font-family: var(--font-sans);
+      font-size: clamp(0.9rem, 1.6vw, 0.98rem);
+      color: var(--color-text);
+      line-height: 1.8;
+    }
+
+    .curso-text p + p { margin-top: 0.8rem; }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: clamp(0.85rem, 1.6vw, 0.95rem);
+      font-weight: 600;
+      color: #fff;
+      background: var(--grad-cta);
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius-pill);
+      border: none;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+      text-decoration: none;
+      align-self: flex-start;
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(30,158,94,0.35);
+      filter: brightness(1.05);
+    }
+
+    .btn-cta:active { transform: translateY(0); }
+
+    .btn-cta svg { width: 16px; height: 16px; fill: #fff; flex-shrink: 0; }
+
+    .curso-image {
+      order: 2;
+      position: relative;
+      background: var(--grad-brand);
+      min-height: 280px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (max-width: 768px) {
+      .curso-image { order: -1; min-height: 200px; }
+    }
+
+    .curso-image-inner {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #A8D520 0%, #3DBD7D 40%, #1E9E5E 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Decorative person silhouette placeholder */
+    .curso-placeholder-svg {
+      width: 70%;
+      max-width: 220px;
+      opacity: 0.25;
+    }
+
+    .curso-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.08) 100%);
+    }
+
+    /* ─── LECTURA ────────────────────────────────────────────── */
+    .section-lectura {
+      background: var(--color-bg-alt);
+    }
+
+    .lectura-card {
+      background: var(--color-bg-card);
+      border-radius: var(--radius-card);
+      padding: clamp(2rem, 5vw, 3.5rem);
+      box-shadow: var(--shadow-card);
+      max-width: 780px;
+      margin-inline: auto;
+    }
+
+    .lectura-text {
+      font-family: var(--font-sans);
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+      color: var(--color-text);
+      line-height: 1.85;
+      margin-bottom: 2rem;
+    }
+
+    .lectura-text p + p { margin-top: 1.2rem; }
+
+    .lectura-question {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.35;
+      margin-bottom: 2rem;
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── IDEA SEMILLA ──────────────────────────────────────── */
+    .section-semilla {
+      background: var(--color-bg);
+      position: relative;
+      overflow: hidden;
+      padding-block: clamp(4rem, 9vw, 7rem);
+    }
+
+    .semilla-bg-shape {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .semilla-blob {
+      width: clamp(300px, 60vw, 600px);
+      height: clamp(300px, 60vw, 600px);
+      background: var(--grad-brand);
+      border-radius: 60% 40% 50% 50% / 50% 60% 40% 50%;
+      opacity: 0.05;
+    }
+
+    .semilla-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin-inline: auto;
+      text-align: center;
+      padding-block: 1rem;
+    }
+
+    .semilla-divider {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-text-muted), transparent);
+      margin-inline: auto;
+      margin-block: 2rem;
+    }
+
+    .semilla-quote-mark {
+      font-family: var(--font-serif);
+      font-size: clamp(5rem, 12vw, 9rem);
+      line-height: 0.6;
+      color: var(--color-text);
+      opacity: 0.06;
+      display: block;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+
+    .semilla-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 3vw, 1.75rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.75;
+      color: var(--color-text);
+      padding-inline: clamp(0.5rem, 3vw, 2rem);
+    }
+
+    .semilla-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-green-dark);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ─── CIERRE ────────────────────────────────────────────── */
+    .section-cierre {
+      background: var(--color-bg-alt);
+      text-align: center;
+    }
+
+    .cierre-text {
+      font-family: var(--font-sans);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--color-text);
+      line-height: 1.85;
+    }
+
+    .cierre-firma {
+      margin-top: 2rem;
+      font-family: var(--font-sans);
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+      color: var(--color-text-muted);
+    }
+
+    .cierre-firma strong {
+      color: var(--color-text);
+      font-weight: 700;
+    }
+
+    .cierre-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--grad-brand-h);
+      border-radius: 3px;
+      margin: 2rem auto;
+    }
+
+    /* ─── FOOTER ────────────────────────────────────────────── */
+    .site-footer {
+      background: var(--color-text);
+      color: rgba(255,255,255,0.7);
+      padding-block: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .footer-logo .logo-text { color: #fff; }
+    .footer-logo .logo-text strong { color: #fff; }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.7);
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+
+    .social-link:hover {
+      border-color: var(--color-lime);
+      color: var(--color-lime);
+      background: rgba(168,213,32,0.08);
+    }
+
+    .social-link svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .footer-contact {
+      font-family: var(--font-sans);
+      font-size: clamp(0.78rem, 1.5vw, 0.85rem);
+      line-height: 1.9;
+    }
+
+    .footer-contact a {
+      color: rgba(255,255,255,0.6);
+      transition: color var(--transition);
+    }
+
+    .footer-contact a:hover { color: var(--color-lime); }
+
+    .footer-legal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+
+    .footer-legal a {
+      color: rgba(255,255,255,0.4);
+      transition: color var(--transition);
+    }
+
+    .footer-legal a:hover { color: rgba(255,255,255,0.7); }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ─── UTILITY ───────────────────────────────────────────── */
+    .mt-sm { margin-top: 0.75rem; }
+    .mt-md { margin-top: 1.5rem; }
+    .mt-lg { margin-top: 2.5rem; }
+    .mb-sm { margin-bottom: 0.75rem; }
+    .mb-md { margin-bottom: 1.5rem; }
+
+    /* ─── FOCUS STYLES (accessibility) ─────────────────────── */
+    :focus-visible {
+      outline: 2px solid var(--color-green);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ─── PARALLAX (desktop only) ───────────────────────────── */
+    @media (min-width: 1024px) {
+      .parallax-shape {
+        will-change: transform;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HEADER
+  ════════════════════════════════════════════════════════ -->
+  <header class="site-header" role="banner">
+    <div class="header-shape" aria-hidden="true"></div>
+    <div class="header-shape-2" aria-hidden="true"></div>
+    <div class="container">
+      <span class="newsletter-tag">Newsletter mensual</span>
+
+      <!-- Logo -->
+      <div class="logo-wrap" aria-label="Enric Corbera Institute">
+        <!-- Logo icon: colored dots pattern -->
+        <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="8"  cy="8"  r="4.5" fill="#E8B800"/>
+          <circle cx="20" cy="8"  r="4.5" fill="#A8D520"/>
+          <circle cx="8"  cy="20" r="4.5" fill="#3DBD7D"/>
+          <circle cx="20" cy="20" r="4.5" fill="#1E9E5E"/>
+          <circle cx="14" cy="14" r="3"   fill="#2A2A2A" opacity="0.12"/>
+        </svg>
+        <div class="logo-text">
+          <strong>Enric Corbera</strong> <span>Institute</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO — TITULAR DE APERTURA
+  ════════════════════════════════════════════════════════ -->
+  <section class="section-hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="content-narrow reveal">
+        <h1 class="hero-title" id="hero-title">Lo más destacado<br>del mes</h1>
+        <p class="hero-greeting">Hola,</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       EDITORIAL
+  ════════════════════════════════════════════════════════ -->
+  <section class="section-editorial" aria-labelledby="editorial-heading">
+    <div class="container">
+      <div class="content-narrow">
+
+        <div class="editorial-body reveal">
+          <p>Este mes hemos mirado más allá de lo que ocurre, para observar cómo lo interpretamos.</p>
+          <p>Hablamos de la trampa de polarizar la realidad. De la diferencia entre evitar y perdonar. De por qué los patrones que se repiten no son casualidad. Y de una pregunta que lo cambia todo:</p>
+        </div>
+
+        <p class="editorial-question reveal" style="transition-delay: 0.1s;">
+          ¿La realidad es realmente como la percibimos?
+        </p>
+
+        <div class="editorial-body reveal" style="transition-delay: 0.15s;">
+          <p>El cambio nunca está en la información que recibes. Está en lo que haces con ella.</p>
+          <p>Una idea que ha atravesado todo el mes:</p>
+        </div>
+
+        <blockquote class="pull-quote reveal" style="transition-delay: 0.2s;">
+          <p>No es lo que has vivido lo que pesa. Es cómo lo sigues juzgando. Cuando cambia la mirada, cambia el significado.</p>
+        </blockquote>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       VÍDEOS RECOMENDADOS
+  ════════════════════════════════════════════════════════ -->
+  <section class="section-videos" id="videos" aria-labelledby="videos-heading">
+    <div class="bg-shape" aria-hidden="true"></div>
+    <div class="container" style="position:relative; z-index:1;">
+
+      <div class="reveal">
+        <div class="section-label">
+          <!-- Sparkle icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 2L13.5 8.5L20 10L13.5 11.5L12 18L10.5 11.5L4 10L10.5 8.5L12 2Z" fill="currentColor"/>
+          </svg>
+          Vídeos recomendados
+        </div>
+        <h2 class="section-title" id="videos-heading">Esta semana, en pantalla</h2>
+      </div>
+
+      <div class="videos-grid" role="list">
+
+        <!-- Vídeo 1 -->
+        <article class="video-card reveal" role="listitem" style="transition-delay: 0.05s;"
+                 data-video-id="V0NGB3vKlO8"
+                 tabindex="0"
+                 aria-label="Reproducir vídeo: La trampa de la polaridad">
+          <div class="video-facade" aria-hidden="true">
+            <img src="https://img.youtube.com/vi/V0NGB3vKlO8/mqdefault.jpg"
+                 alt="Miniatura: La trampa de la polaridad"
+                 loading="lazy" />
+            <div class="video-play-btn">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="video-iframe-wrap" aria-label="Vídeo incrustado de YouTube"></div>
+          <div class="video-info">
+            <h3 class="video-title">La trampa de la polaridad: por qué siempre eliges un lado | Enric Corbera</h3>
+            <p class="video-desc">Esto está bien. Aquello está mal. Vivimos tomando partido sin darnos cuenta. La tensión nunca está en el mundo: está en cómo nos relacionamos con lo opuesto.</p>
+          </div>
+        </article>
+
+        <!-- Vídeo 2 -->
+        <article class="video-card reveal" role="listitem" style="transition-delay: 0.1s;"
+                 data-video-id="VQ2HSy_EVpQ"
+                 tabindex="0"
+                 aria-label="Reproducir vídeo: Estás perdonando mal">
+          <div class="video-facade" aria-hidden="true">
+            <img src="https://img.youtube.com/vi/VQ2HSy_EVpQ/mqdefault.jpg"
+                 alt="Miniatura: Estás perdonando mal"
+                 loading="lazy" />
+            <div class="video-play-btn">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="video-iframe-wrap" aria-label="Vídeo incrustado de YouTube"></div>
+          <div class="video-info">
+            <h3 class="video-title">Estás perdonando mal y te está dañando | David Corbera</h3>
+            <p class="video-desc">Creemos que hemos perdonado, pero muchas veces solo hemos evitado el dolor. Aprende a distinguir el perdón que libera del que disfraza.</p>
+          </div>
+        </article>
+
+        <!-- Vídeo 3 -->
+        <article class="video-card reveal" role="listitem" style="transition-delay: 0.15s;"
+                 data-video-id="3DUZhk1u-qw"
+                 tabindex="0"
+                 aria-label="Reproducir vídeo: ¿Siempre repites lo mismo?">
+          <div class="video-facade" aria-hidden="true">
+            <img src="https://img.youtube.com/vi/3DUZhk1u-qw/mqdefault.jpg"
+                 alt="Miniatura: ¿Siempre repites lo mismo en tu vida?"
+                 loading="lazy" />
+            <div class="video-play-btn">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="video-iframe-wrap" aria-label="Vídeo incrustado de YouTube"></div>
+          <div class="video-info">
+            <h3 class="video-title">DIRECTO ¿Siempre repites lo mismo en tu vida? Descubre por qué | Sara Pallarès</h3>
+            <p class="video-desc">Las mismas relaciones. Las mismas decisiones. Los mismos finales. Si reconoces el patrón, este directo es para ti.</p>
+          </div>
+        </article>
+
+        <!-- Vídeo 4 -->
+        <article class="video-card reveal" role="listitem" style="transition-delay: 0.2s;"
+                 data-video-id="0310oI-iZNo"
+                 tabindex="0"
+                 aria-label="Reproducir vídeo: La realidad no es como crees">
+          <div class="video-facade" aria-hidden="true">
+            <img src="https://img.youtube.com/vi/0310oI-iZNo/mqdefault.jpg"
+                 alt="Miniatura: La realidad no es como crees"
+                 loading="lazy" />
+            <div class="video-play-btn">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="video-iframe-wrap" aria-label="Vídeo incrustado de YouTube"></div>
+          <div class="video-info">
+            <h3 class="video-title">LA REALIDAD NO ES COMO CREES. Lo que revela la física cuántica del universo</h3>
+            <p class="video-desc">Una conversación con la física cuántica Sonia Fernández-Vidal sobre lo que damos por hecho y casi nunca cuestionamos: la realidad. ¿Y si no es como parece?</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       CURSO DESTACADO
+  ════════════════════════════════════════════════════════ -->
+  <section class="section-curso" id="curso" aria-labelledby="curso-heading">
+    <div class="container">
+
+      <div class="reveal mb-md">
+        <div class="section-label">
+          <!-- Graduation cap icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z" fill="currentColor"/>
+            <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" fill="currentColor"/>
+          </svg>
+          Curso destacado
+        </div>
+      </div>
+
+      <div class="curso-card reveal">
+
+        <!-- Contenido texto -->
+        <div class="curso-content">
+          <div class="curso-pills">
+            <span class="pill pill-dark">Inicio: 18 de mayo</span>
+            <span class="pill pill-grad">100% online</span>
+          </div>
+
+          <h2 class="curso-title" id="curso-heading">Diplomado en Bioneuroemoción<sup>®</sup></h2>
+          <p class="curso-subtitle">Un método para comprender lo que se repite en tu vida.</p>
+
+          <div class="curso-text">
+            <p>Identifica los patrones inconscientes que están dando forma a tu manera de vivir, sentir y vincularte.</p>
+            <p>Esta formación no transforma tu vida por sí sola. La transformación llega cuando tú te implicas.</p>
+          </div>
+
+          <a href="#" class="btn-cta" aria-label="Más información sobre el Diplomado en Bioneuroemoción">
+            Más información
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+          </a>
+        </div>
+
+        <!-- Imagen lateral -->
+        <div class="curso-image" aria-hidden="true">
+          <div class="curso-image-inner">
+            <!-- Decorative SVG silhouette placeholder -->
+            <svg class="curso-placeholder-svg" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Head -->
+              <ellipse cx="100" cy="55" rx="32" ry="35" fill="white"/>
+              <!-- Body -->
+              <path d="M55 140 Q60 100 100 95 Q140 100 145 140 L155 240 Q100 255 45 240 Z" fill="white"/>
+              <!-- Arms -->
+              <path d="M60 145 Q30 160 25 190" stroke="white" stroke-width="14" stroke-linecap="round" fill="none"/>
+              <path d="M140 145 Q170 160 175 190" stroke="white" stroke-width="14" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div class="curso-image-overlay"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       MATERIAL DE LECTURA
+  ════════════════════════════════════════════════════════ -->
+  <section class="section-lectura" id="lectura" aria-labelledby="lectura-heading">
+    <div class="container">
+
+      <div class="reveal mb-md">
+        <div class="section-label">
+          <!-- Book icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" fill="currentColor"/>
+          </svg>
+          Material de lectura para profundizar
+        </div>
+      </div>
+
+      <div class="lectura-card reveal">
+
+        <h2 class="section-title mb-md" id="lectura-heading" style="font-size: clamp(1.3rem, 3vw, 1.8rem);">Para profundizar este mes</h2>
+
+        <div class="lectura-text">
+          <p>Asociamos la espiritualidad con prácticas, con creencias, con una forma concreta de "ser". A veces, también con un refugio para no enfrentar lo que duele.</p>
+          <p>Pero antes de preguntarnos cómo aplicarla, hay una pregunta más simple que lo cambia todo:</p>
+        </div>
+
+        <p class="lectura-question">¿Qué es realmente la espiritualidad?</p>
+
+        <a href="#" class="btn-cta" aria-label="Leer el artículo sobre la espiritualidad">
+          Leer el artículo
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       IDEA SEMILLA DEL MES
+  ════════════════════════════════════════════════════════ -->
+  <section class="section-semilla" id="semilla" aria-labelledby="semilla-heading">
+    <div class="semilla-bg-shape" aria-hidden="true">
+      <div class="semilla-blob"></div>
+    </div>
+    <div class="container">
+      <div class="semilla-inner reveal">
+
+        <div class="semilla-label">
+          <!-- Leaf/seed icon -->
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20C19 20 22 3 22 3c-1 2-8 2-8 2 0-2 2-4 2-4s-1 0-2 1c-1 1-1 2-1 2s-1-1-1-2c0 0-1 1-1 2 0 0 1 1 1 2s-1 1-1 2c0 0 1 0 2-1 1-1 2-2 2-2s0 1-1 2c-1 1-2 2-2 2z" fill="currentColor"/>
+          </svg>
+          Idea semilla del mes
+        </div>
+
+        <div class="semilla-divider" aria-hidden="true"></div>
+
+        <span class="semilla-quote-mark" aria-hidden="true">"</span>
+
+        <blockquote>
+          <p class="semilla-text" id="semilla-heading">
+            A veces no es el pasado lo que pesa, sino la forma en la que lo sigues juzgando. Cuando cambia la mirada, cambia el significado… y con él, la forma en la que te vives hoy.
+          </p>
+        </blockquote>
+
+        <div class="semilla-divider" aria-hidden="true"></div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       CIERRE
+  ════════════════════════════════════════════════════════ -->
+  <section class="section-cierre" aria-label="Cierre de la newsletter">
+    <div class="container">
+      <div class="content-narrow reveal" style="text-align:center;">
+
+        <div class="cierre-divider" aria-hidden="true"></div>
+
+        <p class="cierre-text">Gracias por caminar con nosotros este mes.</p>
+        <p class="cierre-text mt-sm">Nos reencontramos en el próximo.</p>
+
+        <div class="cierre-firma mt-md">
+          <p>Un abrazo,</p>
+          <p><strong>Equipo Enric Corbera Institute</strong></p>
+        </div>
+
+        <div class="cierre-divider" aria-hidden="true" style="margin-top: 2.5rem;"></div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+
+        <!-- Logo -->
+        <div class="logo-wrap footer-logo" aria-label="Enric Corbera Institute">
+          <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="8"  cy="8"  r="4.5" fill="#E8B800"/>
+            <circle cx="20" cy="8"  r="4.5" fill="#A8D520"/>
+            <circle cx="8"  cy="20" r="4.5" fill="#3DBD7D"/>
+            <circle cx="20" cy="20" r="4.5" fill="#1E9E5E"/>
+            <circle cx="14" cy="14" r="3"   fill="white" opacity="0.15"/>
+          </svg>
+          <div class="logo-text">
+            <strong>Enric Corbera</strong> <span style="color:rgba(255,255,255,0.6);">Institute</span>
+          </div>
+        </div>
+
+        <!-- Social icons -->
+        <nav class="footer-social" aria-label="Redes sociales">
+
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/enriccorberainstitute/" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+
+          <!-- YouTube -->
+          <a href="https://www.youtube.com/@EnricCorberaInstitute" class="social-link" aria-label="YouTube" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+          </a>
+
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/EnricCorberaInstitute" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/company/enric-corbera-institute" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+
+          <!-- X / Twitter -->
+          <a href="https://twitter.com/EnricCorbera" class="social-link" aria-label="X (Twitter)" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+
+          <!-- Telegram -->
+          <a href="https://t.me/enriccorberainstitute" class="social-link" aria-label="Telegram" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          </a>
+
+        </nav>
+
+        <!-- Contacto -->
+        <address class="footer-contact" style="font-style:normal;">
+          <a href="tel:+34935222500">+34 935 222 500</a>
+          &nbsp;·&nbsp;
+          <a href="mailto:info@enriccorberainstitute.com">info@enriccorberainstitute.com</a>
+          &nbsp;·&nbsp;
+          <a href="https://www.enriccorberainstitute.com" target="_blank" rel="noopener">enriccorberainstitute.com</a>
+        </address>
+
+        <!-- Legal links -->
+        <nav class="footer-legal" aria-label="Enlaces legales">
+          <a href="#">Política de privacidad</a>
+          <a href="#">Aviso legal</a>
+          <a href="#">Política de cookies</a>
+          <a href="#">Cancelar suscripción</a>
+        </nav>
+
+        <p class="footer-copy">© Enric Corbera Institute</p>
+
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       JAVASCRIPT
+  ════════════════════════════════════════════════════════ -->
+  <script>
+    'use strict';
+
+    /* ── Scroll Reveal ─────────────────────────────────── */
+    (function initReveal() {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    })();
+
+
+    /* ── Video Facade (click to load iframe) ───────────── */
+    (function initVideoFacade() {
+      const cards = document.querySelectorAll('.video-card[data-video-id]');
+
+      function activateVideo(card) {
+        const videoId  = card.dataset.videoId;
+        const facade   = card.querySelector('.video-facade');
+        const iframeWrap = card.querySelector('.video-iframe-wrap');
+
+        if (!videoId || !facade || !iframeWrap) return;
+        if (iframeWrap.querySelector('iframe')) return; // already loaded
+
+        // Build iframe
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+        iframe.title = card.querySelector('.video-title')?.textContent || 'Vídeo de YouTube';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        iframe.loading = 'lazy';
+
+        iframeWrap.appendChild(iframe);
+
+        // Swap visibility
+        facade.style.display = 'none';
+        iframeWrap.style.display = 'block';
+      }
+
+      cards.forEach(card => {
+        // Click
+        card.addEventListener('click', () => activateVideo(card));
+        // Keyboard: Enter / Space
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activateVideo(card);
+          }
+        });
+      });
+    })();
+
+
+    /* ── Subtle Parallax on organic shapes (desktop) ───── */
+    (function initParallax() {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+      if (window.innerWidth < 1024) return;
+
+      const shapes = document.querySelectorAll('.header-shape, .header-shape-2, .semilla-blob');
+      let ticking = false;
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            const scrollY = window.scrollY;
+            shapes.forEach((shape, i) => {
+              const speed = (i % 2 === 0) ? 0.04 : -0.03;
+              shape.style.transform = `translateY(${scrollY * speed}px)`;
+            });
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    })();
+
+  </script>
+
+</body>
+</html>
